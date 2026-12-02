@@ -1,7 +1,6 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { resolve } from 'node:path'
-import type { Plugin, PluginOption } from 'vite'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin, type PluginOption } from 'vite-plus'
 import {
   lib_aliases,
   vite_plugin_json_gz,
