@@ -1,7 +1,6 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { resolve } from 'node:path'
-import type { Plugin, PluginOption } from 'vite'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin, type PluginOption } from 'vite-plus'
 import { lib_aliases, threlte_catalogue, vite_plugin_json_gz } from '../../src/vite-plugins.ts'
 
 // Root and extension Vite instances have recursively incompatible Plugin types.
