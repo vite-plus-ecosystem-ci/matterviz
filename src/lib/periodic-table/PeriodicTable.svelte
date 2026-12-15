@@ -704,8 +704,10 @@
                   text-anchor={anchor}
                   font-size="10"
                   font-weight="600"
-                  style:fill={color}>{text}</text
+                  style:fill={color}
                 >
+                  {text}
+                </text>
               {/each}
             </svg>
           {:else}
@@ -860,16 +862,16 @@
             {@const names = legend_labels?.length === values.length ? legend_labels : null}
             <br />
             <!-- numbers formatted like the tile labels, colors verbatim -->
-            <small
-              >{names ? `` : values.length > 1 ? `Values: ` : `Value: `}{values
+            <small>
+              {names ? `` : values.length > 1 ? `Values: ` : `Value: `}{values
                 .map(
                   (val, idx) =>
                     `${names ? `${names[idx]}: ` : ``}${
                       typeof val === `number` ? format_num(val, tile_props?.float_fmt) : val
                     }`,
                 )
-                .join(`, `)}</small
-            >
+                .join(`, `)}
+            </small>
           {/if}
         {/if}
       </PlotTooltip>

@@ -260,8 +260,10 @@
       style:background-color={color}
       style:color={color
         ? contrast_text_color({ bg_color: color, backdrop: backdrop.current })
-        : undefined}>{text}</span
+        : undefined}
     >
+      {text}
+    </span>
   {/if}
 
   <!-- Extra tile content, e.g. a PeriodicTable mini plot -->

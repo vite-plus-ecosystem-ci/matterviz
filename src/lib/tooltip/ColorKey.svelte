@@ -9,8 +9,9 @@
   let { color, children }: { color?: string | null; children: Snippet } = $props()
 </script>
 
-{#if color}<span class="color-key" style:--key-color={color}>{@render children()}</span
-  >{:else}{@render children()}{/if}
+{#if color}<span class="color-key" style:--key-color={color}>
+    {@render children()}
+  </span>{:else}{@render children()}{/if}
 
 <style>
   .color-key {

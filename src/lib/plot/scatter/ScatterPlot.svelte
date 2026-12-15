@@ -2607,9 +2607,9 @@
         {:else if handler_props.shared}
           <SharedHoverTooltip props={handler_props} />
         {:else}
-          {#if has_multiple_series && handler_props.label}<strong
-              >{@html sanitize_html(handler_props.label)}</strong
-            ><br />{/if}
+          {#if has_multiple_series && handler_props.label}<strong>
+              {@html sanitize_html(handler_props.label)}
+            </strong><br />{/if}
           {@html sanitize_html(point_label?.text ? `${point_label.text}<br />` : ``)}
           <TooltipValue
             label={handler_props.x_axis.label || `x`}

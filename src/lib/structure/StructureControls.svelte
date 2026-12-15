@@ -1194,8 +1194,9 @@
           {label}
           {...number_range_props(schema, step)}
           bind:value={() => row_value(current) as number | undefined, set}
-          >{label}</NumberRangeInput
         >
+          {label}
+        </NumberRangeInput>
       {:else if schema.kind === `color_scale`}
         <label {...setting_row(key)}>
           <span>{label}</span>
@@ -1408,8 +1409,9 @@
                 disabled={Boolean(unavailable)}
                 title={unavailable ?? undefined}
                 aria-describedby={unavailable ? `${controls_id}-${value}-hint` : undefined}
-                >{unavailable ? `${label} — ${unavailable}` : label}</option
               >
+                {unavailable ? `${label} — ${unavailable}` : label}
+              </option>
             {/each}
             <!-- a host's own coloring (local order, displacements) is not a mode to pick, but
               the select names it while it is active instead of going blank -->
@@ -1499,8 +1501,10 @@
                       onclick={() =>
                         set_pair_cutoffs(
                           Object.entries(pair_cutoffs).filter(([other]) => other !== key),
-                        )}>×</button
+                        )}
                     >
+                      ×
+                    </button>
                   </div>
                 {/each}
                 <button
@@ -1509,8 +1513,10 @@
                   onclick={() => next_cutoff_pair && add_cutoff_pair(next_cutoff_pair)}
                   title={next_cutoff_pair
                     ? `Add ${next_cutoff_pair.join(`-`)}`
-                    : `Every element pair has a row`}>Add pair</button
+                    : `Every element pair has a row`}
                 >
+                  Add pair
+                </button>
                 {#if typeof problem === `string`}
                   <span class="setting-hint" role="alert">{problem}</span>
                 {/if}
@@ -1556,8 +1562,10 @@
             max={1}
             step={0.01}
             title={description_for(`site_label_bg_opacity`)}
-            bind:value={get_label_bg_opacity, set_label_bg_opacity}>Opacity</NumberRangeInput
+            bind:value={get_label_bg_opacity, set_label_bg_opacity}
           >
+            Opacity
+          </NumberRangeInput>
           <div class="setting" {...setting_row(`site_label_offset`)}>
             <span>Offset</span>
             <div class="axis-inputs">
@@ -1798,8 +1806,10 @@
           data-key="background_opacity"
           label="Opacity"
           {...number_range_props(SETTINGS_CONFIG.background_opacity, 0.02)}
-          bind:value={background_opacity}>Opacity</NumberRangeInput
+          bind:value={background_opacity}
         >
+          Opacity
+        </NumberRangeInput>
       </SettingsSection>
 
       <SettingsSection title="Lighting" layout="grid" {...sections.lighting}>
@@ -1821,14 +1831,13 @@
               <small class="control-error">{displacement_summary.error}</small>
             {:else}
               <div class="readout">
-                <span
-                  >RMSD <strong>{format_num(displacement_summary.rmsd, `.4~f`)} Å</strong
-                  ></span
-                >
                 <span>
-                  Max <strong
-                    >{format_num(displacement_summary.max_displacement, `.4~f`)} Å</strong
-                  >
+                  RMSD <strong>{format_num(displacement_summary.rmsd, `.4~f`)} Å</strong>
+                </span>
+                <span>
+                  Max <strong>
+                    {format_num(displacement_summary.max_displacement, `.4~f`)} Å
+                  </strong>
                 </span>
               </div>
               {@render setting_rows(displacement_rows)}
@@ -1863,8 +1872,10 @@
                     () => scene_props.trajectory_line_trail_frames,
                     (trajectory_line_trail_frames) =>
                       update_scene({ trajectory_line_trail_frames })
-                  }>Trail length <small>(0 = all)</small></NumberRangeInput
+                  }
                 >
+                  Trail length <small>(0 = all)</small>
+                </NumberRangeInput>
                 {@render setting_rows(trail_rows)}
               {/if}
               {#if trajectory_lines_result}

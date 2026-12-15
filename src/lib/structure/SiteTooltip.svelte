@@ -40,13 +40,13 @@
       {@const element_name = element_by_symbol.get(element as ElementSymbol)?.name ?? ``}
       <span class="species">
         {#if occu !== 1}<span class="occupancy">{format_num(occu, `.3~f`)}</span>{/if}
-        <ColorKey color={bg_color ? null : species_colors?.[element]}
-          ><strong>
-            {element}{#if oxi_state != null}<sup
-                >{Math.abs(oxi_state)}{oxi_state < 0 ? `−` : `+`}</sup
-              >{/if}
-          </strong></ColorKey
-        >
+        <ColorKey color={bg_color ? null : species_colors?.[element]}>
+          <strong>
+            {element}{#if oxi_state != null}<sup>
+                {Math.abs(oxi_state)}{oxi_state < 0 ? `−` : `+`}
+              </sup>{/if}
+          </strong>
+        </ColorKey>
         {#if element_name}<span class="elem-name">{element_name}</span>{/if}
       </span>
     {/each}
@@ -60,8 +60,9 @@
           ? `, `
           : ``}<ColorKey
           color={species_colors?.[element] === bg_color ? null : species_colors?.[element]}
-          >{element}</ColorKey
-        >: {count}{/each})
+        >
+          {element}
+        </ColorKey>: {count}{/each})
     </div>
   {/if}
   {#if extra_rows}{@render extra_rows({ site, site_idx })}{/if}

@@ -90,13 +90,13 @@
     <br />
     <small>{element.symbol} • {element.number}</small>
     <br />
-    <em
-      ><TooltipValue
+    <em>
+      <TooltipValue
         label={y_label}
         value={Array.isArray(value) ? value.join(`, `) : (value ?? `N/A`)}
         unit={y_unit}
-      /></em
-    >
+      />
+    </em>
     <br />
     <small>Position: {element.column},{element.row}</small>
     {#if heatmap_key && value != null}
