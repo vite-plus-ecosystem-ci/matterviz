@@ -104,9 +104,10 @@
 <p>
   Pick a system below, drag one onto the viewer, or drop your own <code>.json</code> /
   <code>.json.gz</code> array of convex-hull entries. The Alexandria sets hold every binary and
-  ternary PBE entry within 0.3 eV/atom of the hull (<code>fetch_alexandria_ternaries.py</code
-  >); the Materials Project sets are ternary slices of the quaternaries used on the convex-hull
-  page.
+  ternary PBE entry within 0.3 eV/atom of the hull (<code>
+    fetch_alexandria_ternaries.py
+  </code>); the Materials Project sets are ternary slices of the quaternaries used on the
+  convex-hull page.
 </p>
 
 <FilePicker

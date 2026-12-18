@@ -1718,14 +1718,14 @@
           >
             {tool_output_notice}
             {#if active_overlay && !session.shows_input_frame}
-              <button type="button" onclick={() => (cell_type = `original`)}
-                >Use original cell</button
-              >
+              <button type="button" onclick={() => (cell_type = `original`)}>
+                Use original cell
+              </button>
             {/if}
             {#if active_overlay && session.has_supercell && (volumetric_data ?? []).some((volume) => owned_volume_set.has(volume.id) && !volume.periodic)}
-              <button type="button" onclick={() => (supercell_scaling = `1x1x1`)}
-                >Reset supercell to 1×1×1</button
-              >
+              <button type="button" onclick={() => (supercell_scaling = `1x1x1`)}>
+                Reset supercell to 1×1×1
+              </button>
             {/if}
             <button type="button" onclick={tool_controller.clear}>Clear prediction</button>
           </p>{/if}

@@ -268,8 +268,10 @@
         fill={color}
         dominant-baseline="middle"
         font-size="12"
-        font-weight="bold">{label ?? ``}</text
+        font-weight="bold"
       >
+        {label ?? ``}
+      </text>
     {/each}
   </g>
 {/snippet}

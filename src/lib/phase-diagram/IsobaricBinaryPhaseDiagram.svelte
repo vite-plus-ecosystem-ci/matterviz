@@ -1653,8 +1653,10 @@
                 text-anchor={label_anchor}
                 fill={text}
                 font-size={small_font}
-                class="halo">{label}</text
+                class="halo"
               >
+                {label}
+              </text>
             {/if}
           {/each}
           {#each paths as [id, path] (id)}
@@ -1713,8 +1715,10 @@
               <!-- subscripts shifted by dy and back (0.4 * 0.75em): resvg ignores baseline-shift -->
               {#each subscript_runs(point.marker_label) as { text, sub }, idx (idx)}<tspan
                   dy={sub ? `0.4em` : idx ? `-0.3em` : null}
-                  font-size={sub ? `0.75em` : null}>{text}</tspan
-                >{/each}
+                  font-size={sub ? `0.75em` : null}
+                >
+                  {text}
+                </tspan>{/each}
             </text>
           {/each}
         </g>
