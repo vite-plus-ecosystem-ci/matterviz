@@ -808,19 +808,7 @@
 
 <!-- Axes with ticks and grid -->
 {#if display.show_axes !== false}
-  {#each
-    axes_config as {
-      key,
-      color,
-      axis,
-      ticks,
-      tick_label_pos,
-      axis_label_pos,
-      line_geom,
-      tick_geoms,
-      grid_geoms,
-    } (key)
-  }
+  {#each axes_config as { key, color, axis, ticks, tick_label_pos, axis_label_pos, line_geom, tick_geoms, grid_geoms } (key)}
     <T.Line>
       <T is={line_geom} dispose={false} />
       <T.LineBasicMaterial {color} linewidth={2} />
@@ -937,13 +925,7 @@
         {#if tooltip}
           {@render tooltip(data)}
         {:else}
-          {#each
-            [
-              [`x`, x_axis, data.x_formatted],
-              [`y`, y_axis, data.y_formatted],
-              [`z`, z_axis, data.z_formatted],
-            ] as const as [name, axis, value] (name)
-          }
+          {#each [[`x`, x_axis, data.x_formatted], [`y`, y_axis, data.y_formatted], [`z`, z_axis, data.z_formatted]] as const as [name, axis, value] (name)}
             <div><TooltipValue label={axis.label || name} {value} unit={axis.unit} /></div>
           {/each}
           {#if data.color_value != null}

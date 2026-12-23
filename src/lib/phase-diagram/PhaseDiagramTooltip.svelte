@@ -240,9 +240,8 @@
         <strong>{row.reaction ?? humanize(row.kind)}</strong>
         <div>
           T = <TooltipValue value={fmt_temp(temperature)} unit={temp_unit} />
-          {#if row.sigma_T_K}
-            ± {format_num(temp_delta(row.sigma_T_K, temp_unit), `.3~`)} {temp_unit}
-          {/if}
+          {#if row.sigma_T_K}± {format_num(temp_delta(row.sigma_T_K, temp_unit), `.3~`)}
+            {temp_unit}{/if}
         </div>
         {#if phase}
           {const { name, sigma_x } = $derived(phase)}
@@ -260,17 +259,15 @@
               </span>
             {/if}
             {#if predicted_t !== null}
-              Predicted T =
-              <TooltipValue value={fmt_temp(predicted_t)} unit={temp_unit} /> ({signed(
-                temp_delta(predicted_t - temperature, temp_unit),
-                `.3~`,
-              )}
+              Predicted T = <TooltipValue value={fmt_temp(predicted_t)} unit={temp_unit} />
+              ({signed(temp_delta(predicted_t - temperature, temp_unit), `.3~`)}
               {temp_unit}){predicted_x === null ? `` : `,`}
             {/if}
             {#if predicted_x !== null}
               {predicted_t === null ? `Predicted` : ``} x =
               <TooltipValue value={fmt_comp(predicted_x)} unit={comp_unit_label} />
-              ({signed(comp_scale(predicted_x - composition), `.3~`)} {comp_unit_label})
+              ({signed(comp_scale(predicted_x - composition), `.3~`)}
+              {comp_unit_label})
             {/if}
             {#if predicted_t === null && predicted_x === null}no predicted value{/if}
           </div>
@@ -345,9 +342,9 @@
       {const caption = $derived(provenance_caption(diagram))}
       {#if caption}
         <footer class="provenance">
-          {#if shown_overlays.length}
-            <strong>{idx ? overlay_name(diagram, overlays.length) : `Main`}:</strong>
-          {/if}
+          {#if shown_overlays.length}<strong>
+              {idx ? overlay_name(diagram, overlays.length) : `Main`}:
+            </strong>{/if}
           {caption}
         </footer>
       {/if}

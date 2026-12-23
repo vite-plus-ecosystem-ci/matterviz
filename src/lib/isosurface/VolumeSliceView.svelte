@@ -150,11 +150,9 @@
     {/if}
   {:else}
     <StatusMessage
-      message={
-        volume
-          ? `The selected plane does not intersect the volume.`
-          : `No volumetric data available.`
-      }
+      message={volume
+        ? `The selected plane does not intersect the volume.`
+        : `No volumetric data available.`}
       type={volume ? `warning` : `info`} />
   {/if}
   {#if volume && resolved_settings.plane_mode === `hkl`}

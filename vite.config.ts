@@ -215,6 +215,8 @@ export default defineConfig({
     ...config.fmt,
     printWidth: 95,
     ignorePatterns: [
+      // ecosystem-ci smoke test: oxfmt 0.84.0 adds a space between glued SVG tspans, which changes the rendered text
+      `**/*.svelte`,
       `src/site/structures/*.json`,
       `src/site/tensors/*.json`,
       `src/site/molecules/*.json`,

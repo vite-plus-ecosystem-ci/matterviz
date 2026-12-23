@@ -153,12 +153,7 @@
 <div class="pdf-plot" aria-busy={batch.computing}>
   {#if controls_config.visible(`controls`)}
     <div class={[`pdf-controls`, controls_config.class]} style={controls_config.style}>
-      {#each
-        [
-          [`g_r`, `g(r)`],
-          [`reduced_g_r`, `G(r)`],
-        ] as const as [key, label] (key)
-      }
+      {#each [[`g_r`, `g(r)`], [`reduced_g_r`, `G(r)`]] as const as [key, label] (key)}
         <button
           type="button"
           class={{ active: quantity === key }}
@@ -200,7 +195,9 @@
           onchange={() => (n_bins = n_bins_draft)} />
         {n_bins_draft} ({format_num(cutoff_draft / n_bins_draft, `.3~f`)} Å)
       </label>
-      <label><input type="checkbox" bind:checked={show_partials} /> Partials</label>
+      <label>
+        <input type="checkbox" bind:checked={show_partials} /> Partials
+      </label>
     </div>
   {/if}
 

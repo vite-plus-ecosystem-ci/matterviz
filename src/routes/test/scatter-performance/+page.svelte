@@ -58,14 +58,12 @@
             color_scale.scheme === `interpolateViridis`
               ? `interpolatePlasma`
               : `interpolateViridis`,
-        })
-      }>
+        })}>
       Color
     </button>
     <button
       onclick={() =>
-        (size_scale = { radius_range: size_scale.radius_range?.[1] === 3 ? [2, 5] : [1, 3] })
-      }>
+        (size_scale = { radius_range: size_scale.radius_range?.[1] === 3 ? [2, 5] : [1, 3] })}>
       Size
     </button>
   </TestControls>

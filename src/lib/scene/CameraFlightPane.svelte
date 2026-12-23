@@ -358,8 +358,7 @@
             replace_path((pose) => {
               const up = canvas ? camera_flight_registry.get(canvas)?.up() : undefined
               return orbit_camera_flight(pose, draft.duration, up)
-            }, true)
-          }
+            }, true)}
           disabled={!canvas}
           title="Create a complete orbit; Undo keeps your previous path">
           360° orbit
@@ -397,8 +396,7 @@
                       JSON.stringify(flight, null, 2),
                     ),
                   export_sink(`camera_path`, on_export),
-                )
-              }>
+                )}>
               Save path
             </button>
           {/if}
@@ -456,11 +454,9 @@
             <button
               type="button"
               aria-label="Move selected view {direction < 0 ? `earlier` : `later`}"
-              disabled={
-                selected < 0 ||
+              disabled={selected < 0 ||
                 selected + direction < 0 ||
-                selected + direction >= frames.length
-              }
+                selected + direction >= frames.length}
               onclick={() => move_view(selected, selected + direction)}>
               {direction < 0 ? `←` : `→`}
             </button>
@@ -480,8 +476,7 @@
 
       <div class="timing">
         <label>
-          Flight duration
-          <span>
+          Flight duration <span>
             <input
               type="number"
               min="0.1"
@@ -489,8 +484,7 @@
               aria-label="Flight duration"
               aria-invalid={Boolean(duration_error)}
               value={round_time(draft.duration)}
-              onchange={(event) => set_duration(event.currentTarget.value)} />
-            s
+              onchange={(event) => set_duration(event.currentTarget.value)} /> s
           </span>
         </label>
         {#if !draft.automatic}
@@ -508,18 +502,15 @@
       {#if duration_error}<p role="alert">{duration_error}</p>{/if}
       <div class="timing">
         <label>
-          Motion
-          <select
+          Motion <select
             aria-label="Camera interpolation"
             title="Use perspective projection in the viewer controls for interior fly-throughs."
             value={draft.interpolation}
             onchange={(event) =>
               editor.set_interpolation(
                 event.currentTarget.value as CameraFlight[`interpolation`],
-              )
-            }>
-            <option value="smooth">Smooth</option>
-            <option value="linear">Linear</option>
+              )}>
+            <option value="smooth">Smooth</option><option value="linear">Linear</option>
           </select>
         </label>
         {#if frames[selected]}
@@ -534,8 +525,7 @@
                 disabled={selected === 0}
                 aria-invalid={Boolean(time_errors[selected])}
                 value={round_time(frames[selected].time)}
-                onchange={(event) => set_time(selected, Number(event.currentTarget.value))} />
-              s
+                onchange={(event) => set_time(selected, Number(event.currentTarget.value))} /> s
             </span>
           </label>
         {/if}
@@ -601,12 +591,10 @@
             number_props={{ 'aria-label': `Movie time` }}
             range_props={{ 'aria-label': `Flight playhead` }}>
             <span>/ {format_num(draft.duration)} s</span>
-            {#if timeline}
-              <span>
+            {#if timeline}<span>
                 MD frame <strong>{display_idx(timeline.current)}</strong>
                 <small>({display_idx(timeline.start)}–{display_idx(timeline.end)})</small>
-              </span>
-            {/if}
+              </span>{/if}
           </NumberRangeInput>
         </fieldset>
         <small style="opacity: 0.7">
@@ -631,8 +619,7 @@
           attempt(async () => {
             await session?.restore()
             movie_time = 0
-          })
-        }>
+          })}>
         Return to original view
       </button>
     </div>
