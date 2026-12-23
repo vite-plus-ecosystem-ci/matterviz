@@ -470,7 +470,12 @@
 
 <!-- Below the cutting plane solid, above ghosted; both halves share the same geometry. Raycasts
 ignore clipping, so only the solid copy carries pointer handlers (else every hit fires twice) -->
-{#each [[below_plane, 1], [above_plane, 0.3]] as const as [plane, alpha] (alpha)}
+{#each
+  [
+    [below_plane, 1],
+    [above_plane, 0.3],
+  ] as const as [plane, alpha] (alpha)
+}
   <T is={ClippingGroup} clippingPlanes={[plane]}>
     {#if settings.show_sheets}
       <T.Mesh geometry={sheet_geometry}>
@@ -548,10 +553,11 @@ ignore clipping, so only the solid copy carries pointer handlers (else every hit
     {#if settings.show_stable_labels && !point.is_element}
       <SceneLabel position={point.label_position} center zIndexRange={[4, 0]}>
         <span class="phase-label">
-          {#each point.segments as segment, seg_idx (seg_idx)}<span
-              class={{ sub: segment.subscript }}>
+          {#each point.segments as segment, seg_idx (seg_idx)}
+            <span class={{ sub: segment.subscript }}>
               {segment.text}
-            </span>{/each}
+            </span>
+          {/each}
         </span>
       </SceneLabel>
     {/if}

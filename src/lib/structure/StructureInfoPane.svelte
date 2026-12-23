@@ -370,9 +370,9 @@
             {:else}
               <span>No matching sites.</span>
             {/each}
-            {#if site_matches.length === 20}<small>
-                First 20 matches. Refine your search for more.
-              </small>{/if}
+            {#if site_matches.length === 20}
+              <small>First 20 matches. Refine your search for more.</small>
+            {/if}
           </div>
         {/if}
         {#if site_cards.length > 0}
@@ -403,7 +403,14 @@
               <option value="rings">Ring sizes</option>
             </select>
           </label>
-          {#await load_analysis_plots() then [{ default: RdfPlot }, { default: CoordinationBarPlot }, { default: BondAnglePlot }, { default: TopologyPlot }]}
+          {#await
+            load_analysis_plots() then [
+              { default: RdfPlot },
+              { default: CoordinationBarPlot },
+              { default: BondAnglePlot },
+              { default: TopologyPlot },
+            ]
+          }
             {#if analysis_kind === `rdf` && rdf_structure}
               <RdfPlot
                 structures={rdf_structure}
